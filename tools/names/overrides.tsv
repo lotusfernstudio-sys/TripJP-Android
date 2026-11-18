@@ -1,0 +1,53 @@
+# Hand-checked names for entries Wikidata doesn't cover. Applied after Wikidata/rules.
+# kind	ja	en	zh_hant	zh_hans(blank = convert from zh_hant)	ko   — blank column = keep generated value
+S	お花畑	Ohanabatake	御花畑		오하나바타케
+S	リゾートゲートウェイ	Resort Gateway	度假區大門		리조트 게이트웨이
+S	東京ディズニーランド	Tokyo Disneyland	東京迪士尼樂園		도쿄 디즈니랜드
+S	ベイサイド	Bayside	海濱		베이사이드
+S	東京ディズニーシー	Tokyo DisneySea	東京迪士尼海洋		도쿄 디즈니씨
+S	富士フィルム前	Fujifilm-mae	富士軟片前	富士胶片前	후지필름마에
+S	なんば	Namba	難波		난바
+S	あびこ	Abiko	我孫子		아비코
+S	なかもず	Nakamozu	中百舌鳥		나카모즈
+S	京コンピュータ前	Kyō Computer-mae	京電腦前		교 컴퓨터마에
+S	先端医療センター前	Sentan Iryō Center-mae	先端醫療中心前		센탄 이료 센터마에
+S	鈴鹿サーキット稲生	Suzuka Circuit Inō	鈴鹿賽車場稻生		스즈카 서킷 이노
+S	京王多摩センター	Keiō-Tama-Center	京王多摩中心		게이오다마센터
+S	フルーツパーク	Fruit Park	水果公園		후루츠 파크
+S	市役所	Shiyakusho	市役所		시야쿠쇼
+S	ポートアイランド南	Port Island Minami	港灣人工島南		포트아일랜드미나미
+S	古賀ゴルフ場前	Koga Golf-jō-mae	古賀高爾夫球場前		고가 골프장마에
+S	国際ターミナル駅(仮称)	International Terminal (provisional)	國際線客運大樓（暫定名稱）		국제선 터미널 (가칭)
+S	モバイルSuica	Mobile Suica	Mobile Suica	Mobile Suica	모바일 Suica
+S	Suicaインターネットサービス	Suica Internet Service	Suica網上服務		Suica 인터넷 서비스
+L	成田スカイアクセス	Narita Sky Access Line	成田Sky Access線		나리타 스카이 액세스선
+L	西神・山手	Seishin-Yamate Line	西神・山手線		세이신·야마테선
+L	アストラムライン	Astram Line	Astram Line	Astram Line	아스트람 라인
+L	アストラム	Astram Line	Astram Line	Astram Line	아스트람 라인
+L	いずみ野	Izumino Line	泉野線		이즈미노선
+L	けいはんな	Keihanna Line	京阪奈線		게이한나선
+L	りんかい	Rinkai Line	臨海線		린카이선
+L	みなとみらい	Minatomirai Line	港未來線		미나토미라이선
+L	ディズニーリゾートライン	Disney Resort Line	迪士尼度假區線		디즈니 리조트 라인
+L	こどもの国	Kodomonokuni Line	兒童王國線		고도모노쿠니선
+L	ニュートラムテクノポート	New Tram Technoport Line	南港港城線		뉴트램 테크노포트선
+L	テクノポート	Technoport Line	南港港城線		테크노포트선
+L	ごめんなはり	Gomen-Nahari Line	御免奈半利線		고멘·나하리선
+L	Suicaインターネットサービス	Suica Internet Service	Suica網上服務		Suica 인터넷 서비스
+L	モバイルSuica	Mobile Suica	Mobile Suica	Mobile Suica	모바일 Suica
+L	わたらせ渓谷	Watarase Keikoku Line	渡良瀨溪谷線		와타라세 계곡선
+L	ユーカリが丘	Yūkarigaoka Line	尤加利丘線		유카리가오카선
+L	京都・橿原	Kyōto-Kashihara Line	京都・橿原線		교토·가시하라선
+L	西信貴ケーブル	Nishi-Shigi Cable	西信貴纜車		니시시기 케이블
+L	東京臨海新交通臨海	Yurikamome	百合海鷗號		유리카모메
+L	高松空港リムジンバス	Takamatsu Airport Limousine Bus	高松機場巴士		다카마쓰 공항 리무진 버스
+O	大阪港トランスポートシステム	Osaka Port Transport System	大阪港運輸系統		오사카항 트랜스포트 시스템
+O	ゆりかもめ	Yurikamome	百合海鷗號		유리카모메
+O	京浜急行	Keikyu	京濱急行電鐵	京滨急行电铁	게이큐
+O	東京急行電鉄	Tokyu	東京急行電鐵	东京急行电铁	도큐
+O	箱根登山鉄道	Hakone Tozan Railway	箱根登山鐵道		하코네 등산철도
+O	大阪高速鉄道	Osaka Monorail	大阪單軌電車		오사카 모노레일
+O	横浜新都市交通	Yokohama Seaside Line	橫濱海濱線		요코하마 시사이드 라인
+O	神戸高速鉄道	Kobe Rapid Transit	神戶高速鐵道		고베 고속철도
+O	試験	Test	測試		테스트
+S	ささしまライブ	Sasashima-Live	笹島Live	笹岛Live	사사시마 라이브

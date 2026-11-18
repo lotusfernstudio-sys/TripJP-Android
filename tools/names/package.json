@@ -1,0 +1,12 @@
+{
+  "name": "tripjp-names",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build-names.mjs",
+    "refresh": "node build-names.mjs --refresh"
+  },
+  "dependencies": {
+    "opencc-js": "1.0.5"
+  }
+}
