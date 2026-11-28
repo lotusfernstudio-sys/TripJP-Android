@@ -107,4 +107,8 @@
     <string name="pro_soon_widget">Tiện ích số dư trên màn hình chính</string>
     <string name="pro_soon_groups">Nhóm chuyến đi theo hành trình, ví dụ: Osaka vào tháng 3</string>
     <string name="pro_soon_note">Có sẵn trong Pro, không mất thêm phí khi ra mắt.</string>
+    <plurals name="days_ago">
+        <item quantity="other">%d ngày trước</item>
+    </plurals>
+    <string name="read_often_hint">Thẻ chỉ lưu 20 giao dịch gần nhất. Hãy đọc thẻ vài ngày một lần để không bị mất lịch sử.</string>
 </resources>

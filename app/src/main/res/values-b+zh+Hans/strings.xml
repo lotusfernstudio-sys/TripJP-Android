@@ -107,4 +107,8 @@
     <string name="pro_soon_widget">桌面余额小组件</string>
     <string name="pro_soon_groups">按旅程分组，例如“三月大阪之旅”</string>
     <string name="pro_soon_note">推出后包含在 Pro 中，无需额外付费。</string>
+    <plurals name="days_ago">
+        <item quantity="other">%d 天前</item>
+    </plurals>
+    <string name="read_often_hint">卡片只保存最近 20 笔记录，请每隔几天读卡一次，以免遗漏。</string>
 </resources>

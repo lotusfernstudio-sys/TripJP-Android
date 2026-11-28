@@ -109,4 +109,9 @@
     <string name="pro_soon_widget">Balance widget on your home screen</string>
     <string name="pro_soon_groups">Group trips by journey, e.g. Osaka in March</string>
     <string name="pro_soon_note">Included in Pro at no extra cost when released.</string>
+    <plurals name="days_ago">
+        <item quantity="one">%d day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+    <string name="read_often_hint">Cards keep only the last 20 records. Read your card every few days so none are lost.</string>
 </resources>

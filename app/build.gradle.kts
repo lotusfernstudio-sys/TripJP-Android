@@ -23,8 +23,8 @@ android {
         applicationId = "com.lotusfern.tripjp"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10000
-        versionName = "1.0.0"
+        versionCode = 10100
+        versionName = "1.1.0"
     }
 
     signingConfigs {
@@ -59,6 +59,11 @@ android {
     }
 }
 
+ksp {
+    // Room schema JSON per DB version; migrations copy their CREATE statements from here.
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2024.12.01"))
     implementation("androidx.compose.ui:ui")
@@ -74,4 +79,15 @@ dependencies {
     implementation("androidx.room:room-ktx:2.6.1")
     ksp("androidx.room:room-compiler:2.6.1")
     implementation("com.android.billingclient:billing:8.0.0")
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
+    // In-app receipt camera with a framing guide (trip redesign 2026-11-25).
+    implementation("androidx.camera:camera-camera2:1.4.1")
+    implementation("androidx.camera:camera-lifecycle:1.4.1")
+    implementation("androidx.camera:camera-view:1.4.1")
+    // Receipt OCR through Google Play services (model not in the APK). Fallback engine slot: ocr/PaddleOcr.kt.
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-japanese:16.0.2")
+    // Goods-name translation on the phone; language models are downloaded once per language (~30 MB).
+    implementation("com.google.mlkit:translate:17.0.3")
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
+    testImplementation("junit:junit:4.13.2")
 }

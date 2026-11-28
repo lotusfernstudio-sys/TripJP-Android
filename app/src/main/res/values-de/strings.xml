@@ -108,4 +108,9 @@
     <string name="pro_soon_widget">Guthaben-Widget auf dem Startbildschirm</string>
     <string name="pro_soon_groups">Fahrten nach Reise gruppieren, z. B. Osaka im März</string>
     <string name="pro_soon_note">Bei Veröffentlichung ohne Aufpreis in Pro enthalten.</string>
+    <plurals name="days_ago">
+        <item quantity="one">vor %d Tag</item>
+        <item quantity="other">vor %d Tagen</item>
+    </plurals>
+    <string name="read_often_hint">Die Karte speichert nur die letzten 20 Einträge. Karte alle paar Tage auslesen, damit nichts verloren geht.</string>
 </resources>

@@ -21,6 +21,9 @@ data class CardReadResult(
      *  NOT asserted from this: no verified byte layout for child cards exists yet. */
     val rawAttributeBlocks: List<ByteArray>,
     val gatePasses: List<GatePass>,
+    /** Raw 16-byte blocks, newest first: history (0x090F) and gate (0x108F). Stored so old rows survive re-reads. */
+    val rawHistoryBlocks: List<ByteArray> = emptyList(),
+    val rawGateBlocks: List<ByteArray> = emptyList(),
     /** null = ambiguous/unrecognized service-code fingerprint, shown generically in the UI. */
     val cardTypeName: String?
 )
@@ -64,6 +67,8 @@ object CardReader {
                         ledger = ledger,
                         rawAttributeBlocks = attributeBlocks,
                         gatePasses = gateBlocks.mapNotNull(::parseGatePass),
+                        rawHistoryBlocks = historyBlocks,
+                        rawGateBlocks = gateBlocks,
                         cardTypeName = cardTypeName
                     )
                 )

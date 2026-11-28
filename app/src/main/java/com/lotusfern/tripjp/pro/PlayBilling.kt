@@ -22,7 +22,7 @@ import com.android.billingclient.api.QueryPurchasesParams
 /**
  * Google Play Billing for the one-off Pro unlock (non-consumable) and the tip jar (consumables).
  * Product ids must match the in-app products created in Play Console:
- * - [PRO]: "tripjp_pro", US$0.99 base price
+ * - [PRO]: "tripjp_pro", US$2.99 base price (Kwong 2026-11-28; was US$1.99)
  * - [TIPS]: "tip_small" / "tip_medium" / "tip_large" (amounts set in Play Console)
  * Everything is checked on the device; there is no server.
  */

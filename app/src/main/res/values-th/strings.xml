@@ -107,4 +107,8 @@
     <string name="pro_soon_widget">วิดเจ็ตยอดคงเหลือบนหน้าหลัก</string>
     <string name="pro_soon_groups">จัดกลุ่มการเดินทางตามทริป เช่น โอซาก้าในเดือนมีนาคม</string>
     <string name="pro_soon_note">จะรวมอยู่ใน Pro โดยไม่มีค่าใช้จ่ายเพิ่มเมื่อเปิดตัว</string>
+    <plurals name="days_ago">
+        <item quantity="other">%d วันที่แล้ว</item>
+    </plurals>
+    <string name="read_often_hint">บัตรเก็บประวัติได้เพียง 20 รายการล่าสุด โปรดอ่านบัตรทุกสองสามวันเพื่อไม่ให้ประวัติหาย</string>
 </resources>

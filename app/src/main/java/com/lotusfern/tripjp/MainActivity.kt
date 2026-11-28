@@ -67,6 +67,9 @@ class MainActivity : ComponentActivity() {
         StationLookup.ensureLoaded(applicationContext)
         ProAccess.load(applicationContext)
         billing = PlayBilling(applicationContext).also { it.start() }
+        tripRepository = com.lotusfern.tripjp.data.TripRepository(applicationContext)
+        com.lotusfern.tripjp.trip.TripReminders.schedule(applicationContext)
+        openTripId.value = intent?.getLongExtra(com.lotusfern.tripjp.trip.TripReminders.EXTRA_TRIP, 0)?.takeIf { it != 0L }
 
         setContent {
             TripJPTheme {
@@ -138,6 +141,9 @@ class MainActivity : ComponentActivity() {
                     onBuy = { productId -> billing.buy(this@MainActivity, productId) },
                     nfcState = nfcState.value,
                     onOpenNfcSettings = ::openNfcSettings,
+                    tripRepo = tripRepository,
+                    openTripId = openTripId.collectAsStateWithLifecycle().value,
+                    onTripOpened = { openTripId.value = null },
                 )
             }
         }
@@ -167,7 +173,11 @@ class MainActivity : ComponentActivity() {
         super.onPause()
     }
 
+    private lateinit var tripRepository: com.lotusfern.tripjp.data.TripRepository
+    private val openTripId = kotlinx.coroutines.flow.MutableStateFlow<Long?>(null)
+
     override fun onNewIntent(intent: Intent) {
+        intent.getLongExtra(com.lotusfern.tripjp.trip.TripReminders.EXTRA_TRIP, 0).takeIf { it != 0L }?.let { openTripId.value = it }
         super.onNewIntent(intent)
         @Suppress("DEPRECATION")
         val tag: Tag? = intent.getParcelableExtra(NfcAdapter.EXTRA_TAG)

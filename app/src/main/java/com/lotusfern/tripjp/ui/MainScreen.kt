@@ -27,6 +27,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -72,6 +73,9 @@ import java.util.Locale
 
 private fun yen(n: Int): String = "¥" + String.format(Locale.JAPAN, "%,d", n)
 
+
+/** Days since the last read before the "read often" hint shows (a busy day of travel can be 6–8 records). */
+private const val READ_OFTEN_DAYS = 3L
 @Composable
 fun MainScreen(
     cards: List<String>,
@@ -91,9 +95,15 @@ fun MainScreen(
     onBuy: (String) -> Boolean,
     nfcState: NfcState,
     onOpenNfcSettings: () -> Unit,
+    tripRepo: com.lotusfern.tripjp.data.TripRepository,
+    /** Set when a reminder notification was tapped; opens that trip. */
+    openTripId: Long? = null,
+    onTripOpened: () -> Unit = {},
 ) {
     val palette = LocalTripPalette.current
     var showLegend by remember { mutableStateOf(false) }
+    var showTrips by remember { mutableStateOf(false) }
+    LaunchedEffect(openTripId) { if (openTripId != null) showTrips = true }
     var showPro by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
     var showAliases by remember { mutableStateOf(false) }
@@ -115,6 +125,9 @@ fun MainScreen(
                 }
             }
             if (!ProAccess.unlocked) ProChip(onClick = { showPro = true })
+            IconButton(onClick = { showTrips = true }) {
+                Icon(painterResource(R.drawable.ic_trip), stringResource(R.string.trips), tint = palette.inkSoft)
+            }
             IconButton(onClick = { showLegend = true }) {
                 Icon(painterResource(R.drawable.ic_info), stringResource(R.string.help), tint = palette.inkSoft)
             }
@@ -150,6 +163,7 @@ fun MainScreen(
             return@Column
         }
 
+
         BoxWithConstraints(Modifier.weight(1f).padding(horizontal = 16.dp)) {
             val paneWidth = (maxWidth * 0.4f).coerceIn(280.dp, 420.dp)
             if (maxWidth >= 600.dp && maxWidth > maxHeight) {
@@ -178,6 +192,13 @@ fun MainScreen(
     }
     // Full-screen info page drawn over the main screen (not a Dialog window, which left it unscrollable
     // and cut off at the bottom). Pro / About / nickname dialogs open above it and return to it when closed.
+    if (showTrips) {
+        com.lotusfern.tripjp.ui.trip.TripFlow(
+            repo = tripRepo, pro = ProAccess.unlocked, openTripId = openTripId,
+            onClose = { showTrips = false; onTripOpened() },
+            onOpenPro = { showPro = true },
+        )
+    }
     if (showLegend) {
         InfoScreen(
             billing = billing,
@@ -642,10 +663,19 @@ private fun CardBanner(
                     }
                     model.lastReadAt?.let { millis ->
                         val readAt = java.time.Instant.ofEpochMilli(millis).atZone(java.time.ZoneId.systemDefault())
+                        val days = java.time.temporal.ChronoUnit.DAYS.between(readAt.toLocalDate(), java.time.LocalDate.now())
+                        val ago = if (days >= 1) " · " + pluralStringResource(R.plurals.days_ago, days.toInt(), days.toInt()) else ""
                         Text(
-                            stringResource(R.string.last_read, readAt.format(READ_AT_FMT)),
+                            stringResource(R.string.last_read, readAt.format(READ_AT_FMT)) + ago,
                             color = palette.bannerMuted, style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                         )
+                        // The card itself keeps ~20 records; reading often lets the app keep the rest (raw_record).
+                        if (days >= READ_OFTEN_DAYS) {
+                            Text(
+                                stringResource(R.string.read_often_hint),
+                                color = palette.bannerInk, style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
+                            )
+                        }
                     }
                 }
                 Column(horizontalAlignment = Alignment.End) {
@@ -1383,7 +1413,7 @@ private fun ProDialog(billing: PlayBilling, onBuy: (String) -> Boolean, onDismis
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.pro_intro), color = palette.inkSoft, style = MaterialTheme.typography.bodyMedium)
-                for (feature in listOf(R.string.pro_feature_names, R.string.pro_feature_maps, R.string.pro_feature_alias, R.string.pro_feature_future)) {
+                for (feature in listOf(R.string.pro_feature_trips, R.string.pro_feature_names, R.string.pro_feature_maps, R.string.pro_feature_alias, R.string.pro_feature_future)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("✓", color = palette.accentInk, fontWeight = FontWeight.Bold)
                         Text(stringResource(feature), color = palette.ink, style = MaterialTheme.typography.bodyMedium)
@@ -1403,7 +1433,7 @@ private fun ProDialog(billing: PlayBilling, onBuy: (String) -> Boolean, onDismis
                 // Roadmap preview, kept visually apart from what Pro includes today (store copy only lists shipped features).
                 HorizontalDivider(color = palette.line)
                 Text(stringResource(R.string.pro_soon_title), color = palette.ink, fontWeight = FontWeight.SemiBold)
-                for (soon in listOf(R.string.pro_soon_history, R.string.pro_soon_export, R.string.pro_soon_widget, R.string.pro_soon_groups)) {
+                for (soon in listOf(R.string.pro_soon_widget)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("•", color = palette.inkFaint)
                         Text(stringResource(soon), color = palette.inkSoft, style = MaterialTheme.typography.bodyMedium)

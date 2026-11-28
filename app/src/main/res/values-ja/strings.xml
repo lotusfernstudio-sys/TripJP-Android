@@ -107,4 +107,8 @@
     <string name="pro_soon_widget">ホーム画面の残高ウィジェット</string>
     <string name="pro_soon_groups">旅行ごとにまとめて表示（例：3月の大阪）</string>
     <string name="pro_soon_note">追加時、Pro に追加料金なしで含まれます。</string>
+    <plurals name="days_ago">
+        <item quantity="other">%d日前</item>
+    </plurals>
+    <string name="read_often_hint">カードには直近20件の履歴しか残りません。記録が消えないよう、数日ごとに読み取ってください。</string>
 </resources>

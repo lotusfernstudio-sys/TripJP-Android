@@ -108,4 +108,11 @@
     <string name="pro_soon_widget">Виджет баланса на главном экране</string>
     <string name="pro_soon_groups">Группировка поездок по путешествиям, например «Осака в марте»</string>
     <string name="pro_soon_note">Будет включено в Pro без доплаты после выхода.</string>
+    <plurals name="days_ago">
+        <item quantity="one">%d день назад</item>
+        <item quantity="few">%d дня назад</item>
+        <item quantity="many">%d дней назад</item>
+        <item quantity="other">%d дня назад</item>
+    </plurals>
+    <string name="read_often_hint">Карта хранит только 20 последних записей. Считывайте её раз в несколько дней, чтобы ничего не потерять.</string>
 </resources>

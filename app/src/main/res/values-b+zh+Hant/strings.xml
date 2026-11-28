@@ -79,7 +79,7 @@
     <string name="version_value">版本 %1$s</string>
     <string name="support_header">支持我們</string>
     <string name="share_app">分享 TripJP</string>
-    <string name="share_text">TripJP：查看日本交通IC卡餘額同乘車紀錄。%1$s</string>
+    <string name="share_text">TripJP：查看日本交通IC卡餘額及乘車紀錄。%1$s</string>
     <string name="rate_app">為 TripJP 評分</string>
     <string name="privacy_policy">私隱政策</string>
     <string name="about_title">關於</string>
@@ -107,4 +107,8 @@
     <string name="pro_soon_widget">主畫面餘額小工具</string>
     <string name="pro_soon_groups">按旅程分組，例如「三月大阪之旅」</string>
     <string name="pro_soon_note">推出後已包含在 Pro 內，無需另外付費。</string>
+    <plurals name="days_ago">
+        <item quantity="other">%d 天前</item>
+    </plurals>
+    <string name="read_often_hint">卡片只保存最近 20 筆紀錄，請每隔幾天讀卡一次，以免遺漏。</string>
 </resources>

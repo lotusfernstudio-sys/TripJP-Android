@@ -23,6 +23,7 @@ class CardRepository(context: Context) {
     suspend fun delete(idmHex: String) = db.withTransaction {
         dao.clearLedger(idmHex)
         dao.deleteGatePasses(idmHex)
+        dao.deleteRawRecords(idmHex)
         dao.deleteCard(idmHex)
     }
 
@@ -33,7 +34,7 @@ class CardRepository(context: Context) {
         else dao.upsertAlias(StationAliasEntity(key.region, key.line, key.station, clean))
     }
 
-    suspend fun save(result: CardReadResult) {
+    suspend fun save(result: CardReadResult) = db.withTransaction {
         // upsertCard REPLACEs the row, so carry the user's nickname across re-reads.
         val nickname = dao.nickname(result.idmHex)
         dao.upsertCard(
@@ -49,26 +50,20 @@ class CardRepository(context: Context) {
         dao.insertGatePasses(result.gatePasses.map {
             GatePassEntity(result.idmHex, it.date.toEpochDay(), it.lineCode, it.stationCode, it.isEntry, it.time.toSecondOfDay() / 60)
         })
-        dao.clearLedger(result.idmHex)
-        dao.insertLedgerRows(
-            result.ledger.map { entry ->
-                val r = entry.record
-                LedgerRowEntity(
-                    cardIdmHex = result.idmHex,
-                    terminalType = r.terminalType,
-                    processType = r.processType,
-                    dateEpochDay = r.date?.toEpochDay(),
-                    entryLineCode = r.entryLineCode,
-                    entryStationCode = r.entryStationCode,
-                    exitLineCode = r.exitLineCode,
-                    exitStationCode = r.exitStationCode,
-                    balanceAfter = r.balanceAfter,
-                    serialNumber = r.serialNumber,
-                    regionCode = r.regionCode,
-                    amount = entry.amount
-                )
-            }
+        val now = System.currentTimeMillis()
+        fun raws(kind: String, blocks: List<ByteArray>) = blocks.map { RawRecordEntity(cardIdmHex = result.idmHex, kind = kind, rawHex = it.toHex(), firstSeenAt = now) }
+        dao.insertRawRecords(
+            raws(RawRecordEntity.KIND_HISTORY, result.rawHistoryBlocks) +
+                raws(RawRecordEntity.KIND_GATE, result.rawGateBlocks) +
+                raws(RawRecordEntity.KIND_ATTR, result.rawAttributeBlocks)
         )
+        // Accumulate: the card keeps ~20 records, so rows that scrolled off it stay (see mergeLedger).
+        val current = result.ledger.mapIndexed { i, entry ->
+            ReadHistory(result.rawHistoryBlocks.getOrNull(i)?.toHex() ?: "", entry.record)
+        }.filter { it.rawHex.isNotEmpty() }
+        val merged = mergeLedger(result.idmHex, dao.ledger(result.idmHex), current)
+        dao.clearLedger(result.idmHex)
+        dao.insertLedgerRows(merged)
     }
 }
 
